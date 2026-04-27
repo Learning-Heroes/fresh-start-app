@@ -52,7 +52,7 @@ class _State extends ConsumerState<OnboardingBodyStatsScreen> {
           Text('Tell us about you.', style: theme.textTheme.displaySmall),
           const SizedBox(height: AppSpacing.sm),
           Text('We use this to compute your daily targets.',
-              style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.onSurfaceMuted)),
+              style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.muted)),
           const SizedBox(height: AppSpacing.xl),
           _NumberField(controller: heightCtrl, label: 'Height', suffix: 'cm', onChanged: (_) => setState(() {})),
           const SizedBox(height: AppSpacing.lg),
@@ -100,10 +100,8 @@ class _NumberField extends StatelessWidget {
       inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
       onChanged: onChanged,
       decoration: InputDecoration(
-        labelText: label,
+        hintText: label,
         suffixText: suffix,
-        filled: true,
-        fillColor: AppColors.mist,
       ),
     );
   }
@@ -137,10 +135,10 @@ class _DobField extends StatelessWidget {
         ),
         child: Row(
           children: [
-            const Icon(Icons.cake_outlined, color: AppColors.onSurfaceMuted),
+            const Icon(Icons.cake_outlined, color: AppColors.muted),
             const SizedBox(width: 12),
             Text(txt, style: TextStyle(
-                color: value == null ? AppColors.onSurfaceMuted : AppColors.ink,
+                color: value == null ? AppColors.muted : AppColors.ink,
                 fontWeight: FontWeight.w500)),
           ],
         ),

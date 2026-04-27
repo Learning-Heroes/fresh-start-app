@@ -1,8 +1,10 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
+import 'dev/design_system_gallery_screen.dart';
 import 'onboarding/onboarding_welcome_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -32,7 +34,16 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text('🥗', style: TextStyle(fontSize: 96)),
+            GestureDetector(
+              onLongPress: kDebugMode
+                  ? () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => const DesignSystemGalleryScreen(),
+                        ),
+                      )
+                  : null,
+              child: const Text('🥗', style: TextStyle(fontSize: 96)),
+            ),
             const SizedBox(height: AppSpacing.lg),
             Text(
               'Fresh Start',

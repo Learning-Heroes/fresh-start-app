@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
+import '../dev/design_system_gallery_screen.dart';
 import 'onboarding_body_stats_screen.dart';
 
 class OnboardingWelcomeScreen extends StatelessWidget {
@@ -23,8 +25,27 @@ class OnboardingWelcomeScreen extends StatelessWidget {
               const SizedBox(height: AppSpacing.lg),
               Text(
                 'Your daily nutrition + training diary. Snap your meals, log your workouts, and know in one glance if you are on track.',
-                style: theme.textTheme.bodyLarge?.copyWith(color: AppColors.onSurfaceMuted),
+                style: theme.textTheme.bodyLarge?.copyWith(color: AppColors.muted),
               ),
+              if (kDebugMode) ...[
+                const SizedBox(height: AppSpacing.sm),
+                GestureDetector(
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const DesignSystemGalleryScreen(),
+                    ),
+                  ),
+                  child: Text(
+                    'Design System',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.w600,
+                      decoration: TextDecoration.underline,
+                      decorationColor: AppColors.primary,
+                    ),
+                  ),
+                ),
+              ],
               const Spacer(),
               SizedBox(
                 width: double.infinity,
@@ -46,7 +67,7 @@ class OnboardingWelcomeScreen extends StatelessWidget {
                 child: TextButton(
                   onPressed: () {},
                   child: const Text('I already have an account',
-                      style: TextStyle(color: AppColors.onSurfaceMuted)),
+                      style: TextStyle(color: AppColors.muted)),
                 ),
               ),
             ],

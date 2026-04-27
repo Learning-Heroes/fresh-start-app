@@ -53,7 +53,7 @@ class OnboardingScaffold extends StatelessWidget {
                   const SizedBox(width: AppSpacing.md),
                   Text('$step / $totalSteps',
                       style: const TextStyle(
-                          color: AppColors.onSurfaceMuted, fontWeight: FontWeight.w600)),
+                          color: AppColors.muted, fontWeight: FontWeight.w600)),
                 ],
               ),
               const SizedBox(height: AppSpacing.xl),
@@ -66,7 +66,7 @@ class OnboardingScaffold extends StatelessWidget {
                     backgroundColor: AppColors.ink,
                     foregroundColor: AppColors.paper,
                     disabledBackgroundColor: AppColors.mist,
-                    disabledForegroundColor: AppColors.onSurfaceMuted,
+                    disabledForegroundColor: AppColors.muted,
                     padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
                     textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                   ),
@@ -82,7 +82,13 @@ class OnboardingScaffold extends StatelessWidget {
   }
 }
 
-/// Donut ring that fills clockwise from 12 o'clock.
+/// Donut ring that fills clockwise from 12 o'clock. Inner content (number,
+/// label, subtotal) and ring thickness scale proportionally with [size],
+/// anchored so the default 220px ring renders identically to before.
+///
+/// `consumed` is animated: when it changes (e.g. after a meal save), both the
+/// pie sweep and the centre numbers tween from the previous value to the new
+/// one over 600ms (per the design system "ring fill on meal save" guideline).
 class KcalRing extends StatelessWidget {
   final int consumed;
   final int target;
@@ -92,54 +98,72 @@ class KcalRing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final remaining = (target - consumed).clamp(0, target);
-    final consumedClamped = consumed.clamp(0, target).toDouble();
-    final remainingClamped = remaining.toDouble();
-    final pct = target == 0 ? 0.0 : (consumed / target).clamp(0.0, 1.0);
+    final scale = size / 220;
+    final ringThickness = 22 * scale;
+    final numberSize = 48 * scale;
+    final labelSize = (14 * scale).clamp(11.0, 20.0);
+    final subSize = (12 * scale).clamp(11.0, 16.0);
+    final innerSpacing = (AppSpacing.sm * scale).clamp(2.0, AppSpacing.sm);
 
-    return SizedBox(
-      width: size,
-      height: size,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          PieChart(PieChartData(
-            startDegreeOffset: -90,
-            sectionsSpace: 0,
-            centerSpaceRadius: size / 2 - 22,
-            sections: [
-              PieChartSectionData(
-                value: consumedClamped == 0 ? 0.0001 : consumedClamped,
-                color: pct >= 1.0 ? AppColors.warning : AppColors.primary,
-                radius: 22,
-                showTitle: false,
-              ),
-              PieChartSectionData(
-                value: remainingClamped == 0 ? 0.0001 : remainingClamped,
-                color: AppColors.mist,
-                radius: 22,
-                showTitle: false,
-              ),
-            ],
-          )),
-          Column(
-            mainAxisSize: MainAxisSize.min,
+    return TweenAnimationBuilder<double>(
+      // begin: null → animates from the previous end value (the last `consumed`)
+      // to the new one, giving a smooth sweep on meal-save.
+      tween: Tween<double>(end: consumed.toDouble()),
+      duration: const Duration(milliseconds: 600),
+      curve: Curves.easeOut,
+      builder: (context, animatedConsumed, _) {
+        final consumedNow = animatedConsumed;
+        final consumedInt = consumedNow.round();
+        final remaining = (target - consumedInt).clamp(0, target);
+        final consumedClamped = consumedNow.clamp(0.0, target.toDouble());
+        final remainingClamped = (target - consumedClamped).clamp(0.0, target.toDouble());
+        final pct = target == 0 ? 0.0 : (consumedNow / target).clamp(0.0, 1.0);
+
+        return SizedBox(
+          width: size,
+          height: size,
+          child: Stack(
+            alignment: Alignment.center,
             children: [
-              Text(
-                '$remaining',
-                style: AppTextStyles.tabularNum(
-                  Theme.of(context).textTheme.displayLarge!,
-                ),
+              PieChart(PieChartData(
+                startDegreeOffset: -90,
+                sectionsSpace: 0,
+                centerSpaceRadius: size / 2 - ringThickness,
+                sections: [
+                  PieChartSectionData(
+                    value: consumedClamped == 0 ? 0.0001 : consumedClamped,
+                    color: pct >= 1.0 ? AppColors.warning : AppColors.primary,
+                    radius: ringThickness,
+                    showTitle: false,
+                  ),
+                  PieChartSectionData(
+                    value: remainingClamped == 0 ? 0.0001 : remainingClamped,
+                    color: AppColors.mist,
+                    radius: ringThickness,
+                    showTitle: false,
+                  ),
+                ],
+              )),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    '$remaining',
+                    style: AppTextStyles.tabularNum(
+                      Theme.of(context).textTheme.displayLarge!.copyWith(fontSize: numberSize),
+                    ),
+                  ),
+                  Text('kcal left', style: TextStyle(color: AppColors.muted, fontSize: labelSize)),
+                  SizedBox(height: innerSpacing),
+                  Text('$consumedInt / $target',
+                      style: AppTextStyles.tabularNum(TextStyle(
+                          color: AppColors.muted, fontSize: subSize, fontWeight: FontWeight.w600))),
+                ],
               ),
-              const Text('kcal left', style: TextStyle(color: AppColors.onSurfaceMuted, fontSize: 14)),
-              const SizedBox(height: AppSpacing.sm),
-              Text('$consumed / $target',
-                  style: AppTextStyles.tabularNum(const TextStyle(
-                      color: AppColors.onSurfaceMuted, fontSize: 12, fontWeight: FontWeight.w600))),
             ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 }
@@ -170,7 +194,7 @@ class MacroBar extends StatelessWidget {
             Text(label, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
             Text('${value}g / ${target}g',
                 style: AppTextStyles.tabularNum(const TextStyle(
-                    color: AppColors.onSurfaceMuted, fontSize: 12, fontWeight: FontWeight.w500))),
+                    color: AppColors.muted, fontSize: 12, fontWeight: FontWeight.w500))),
           ],
         ),
         const SizedBox(height: AppSpacing.xs),
@@ -196,7 +220,7 @@ class BitesChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.highlightContainer,
+      color: AppColors.joyContainer,
       borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
       child: InkWell(
         borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
@@ -214,6 +238,160 @@ class BitesChip extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Pill badge showing the current daily streak: 🔥 + count, with the flame
+/// subtly pulsing on a 2s loop. Tap opens a mock streak history sheet.
+class StreakBadge extends StatefulWidget {
+  final int count;
+  final VoidCallback? onTap;
+  const StreakBadge({super.key, required this.count, this.onTap});
+
+  @override
+  State<StreakBadge> createState() => _StreakBadgeState();
+}
+
+class _StreakBadgeState extends State<StreakBadge>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _ctrl;
+  late final Animation<double> _scale;
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 2),
+    )..repeat(reverse: true);
+    _scale = Tween<double>(begin: 1.0, end: 1.12)
+        .chain(CurveTween(curve: Curves.easeInOut))
+        .animate(_ctrl);
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: _streakContainer,
+      borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
+        onTap: widget.onTap ?? () => showStreakHistorySheet(context, widget.count),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ScaleTransition(
+                scale: _scale,
+                child: const Text('🔥', style: TextStyle(fontSize: 16)),
+              ),
+              const SizedBox(width: 6),
+              Text('${widget.count}',
+                  style: AppTextStyles.tabularNum(const TextStyle(
+                      fontWeight: FontWeight.w700, fontSize: 13, color: AppColors.ink))),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // Warm amber tint — pairs with 🔥 without competing with the pink Bites chip.
+  static const Color _streakContainer = Color(0xFFFFEFB0);
+}
+
+/// Mock streak history modal — last 7 days with on/off markers.
+void showStreakHistorySheet(BuildContext context, int count) {
+  showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: AppColors.paper,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(AppSpacing.radiusLg)),
+    ),
+    builder: (_) => _StreakHistorySheet(count: count),
+  );
+}
+
+class _StreakHistorySheet extends StatelessWidget {
+  final int count;
+  const _StreakHistorySheet({required this.count});
+
+  static const _dayLabels = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final onCount = count.clamp(0, 7);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+          AppSpacing.xl, AppSpacing.md, AppSpacing.xl, AppSpacing.xl),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Center(
+            child: Container(
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: AppColors.mist,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xl),
+          Row(
+            children: [
+              const Text('🔥', style: TextStyle(fontSize: 28)),
+              const SizedBox(width: AppSpacing.sm),
+              Text('$count day streak', style: theme.textTheme.headlineMedium),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          const Text('Keep it going — log a meal today.',
+              style: TextStyle(color: AppColors.muted, fontSize: 13)),
+          const SizedBox(height: AppSpacing.xl),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: List.generate(7, (i) {
+              final isOn = i < onCount;
+              return Column(
+                children: [
+                  Container(
+                    width: 36,
+                    height: 36,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: isOn ? const Color(0xFFFFEFB0) : AppColors.mist,
+                      borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
+                    ),
+                    child: Text(isOn ? '🔥' : '·',
+                        style: TextStyle(
+                            fontSize: isOn ? 16 : 18,
+                            color: AppColors.muted,
+                            fontWeight: FontWeight.w700)),
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(_dayLabels[i],
+                      style: const TextStyle(
+                          color: AppColors.muted,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600)),
+                ],
+              );
+            }),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+        ],
       ),
     );
   }

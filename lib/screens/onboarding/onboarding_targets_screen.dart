@@ -5,7 +5,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
 import '../../widgets/widgets.dart';
-import '../today_screen.dart';
+import '../home_shell.dart';
 
 class OnboardingTargetsScreen extends ConsumerWidget {
   const OnboardingTargetsScreen({super.key});
@@ -22,7 +22,7 @@ class OnboardingTargetsScreen extends ConsumerWidget {
       onCta: () {
         ref.read(targetsProvider.notifier).set(targets);
         Navigator.of(context).pushAndRemoveUntil(
-          MaterialPageRoute(builder: (_) => const TodayScreen()),
+          MaterialPageRoute(builder: (_) => const HomeShell()),
           (_) => false,
         );
       },
@@ -32,7 +32,7 @@ class OnboardingTargetsScreen extends ConsumerWidget {
           Text('Your daily targets.', style: theme.textTheme.displaySmall),
           const SizedBox(height: AppSpacing.sm),
           Text("Based on your stats and goal. We'll fine-tune as you log.",
-              style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.onSurfaceMuted)),
+              style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.muted)),
           const SizedBox(height: AppSpacing.xxl),
           Center(
             child: Column(
@@ -43,16 +43,16 @@ class OnboardingTargetsScreen extends ConsumerWidget {
                           color: AppColors.primary, fontSize: 72, height: 1.0),
                     )),
                 const Text('kcal / day',
-                    style: TextStyle(color: AppColors.onSurfaceMuted, fontSize: 16, fontWeight: FontWeight.w600)),
+                    style: TextStyle(color: AppColors.muted, fontSize: 16, fontWeight: FontWeight.w600)),
               ],
             ),
           ),
           const SizedBox(height: AppSpacing.xxl),
           _MacroTile(label: 'Protein', value: targets.proteinG, color: AppColors.primary),
           const SizedBox(height: AppSpacing.md),
-          _MacroTile(label: 'Carbs', value: targets.carbsG, color: AppColors.highlight),
+          _MacroTile(label: 'Carbs', value: targets.carbsG, color: AppColors.mint),
           const SizedBox(height: AppSpacing.md),
-          _MacroTile(label: 'Fats', value: targets.fatsG, color: AppColors.accent),
+          _MacroTile(label: 'Fats', value: targets.fatsG, color: AppColors.warning),
         ],
       ),
     );

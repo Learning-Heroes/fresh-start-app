@@ -89,10 +89,8 @@ class _State extends ConsumerState<OnboardingGoalScreen> {
             inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
             onChanged: (_) => setState(() {}),
             decoration: const InputDecoration(
-              labelText: 'Target weight',
+              hintText: 'Target weight',
               suffixText: 'kg',
-              filled: true,
-              fillColor: AppColors.mist,
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
@@ -116,14 +114,14 @@ class _State extends ConsumerState<OnboardingGoalScreen> {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.flag_outlined, color: AppColors.onSurfaceMuted),
+                  const Icon(Icons.flag_outlined, color: AppColors.muted),
                   const SizedBox(width: 12),
                   Text(
                     targetDate == null
                         ? 'Target date'
                         : '${targetDate!.day}/${targetDate!.month}/${targetDate!.year}',
                     style: TextStyle(
-                        color: targetDate == null ? AppColors.onSurfaceMuted : AppColors.ink,
+                        color: targetDate == null ? AppColors.muted : AppColors.ink,
                         fontWeight: FontWeight.w500),
                   ),
                 ],

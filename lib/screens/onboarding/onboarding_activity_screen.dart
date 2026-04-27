@@ -37,7 +37,7 @@ class _State extends ConsumerState<OnboardingActivityScreen> {
           Text('How active are you?', style: theme.textTheme.displaySmall),
           const SizedBox(height: AppSpacing.sm),
           Text('Pick the level that best matches your typical week.',
-              style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.onSurfaceMuted)),
+              style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.muted)),
           const SizedBox(height: AppSpacing.xl),
           ...ActivityLevel.values.map((a) {
             final isSelected = selected == a;
@@ -69,7 +69,7 @@ class _State extends ConsumerState<OnboardingActivityScreen> {
                                     fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.ink)),
                             const SizedBox(height: 2),
                             Text(a.description,
-                                style: const TextStyle(color: AppColors.onSurfaceMuted, fontSize: 13)),
+                                style: const TextStyle(color: AppColors.muted, fontSize: 13)),
                           ],
                         ),
                       ),

@@ -11,10 +11,10 @@ class AppTheme {
     colors: const FlexSchemeColor(
       primary: AppColors.primary,
       primaryContainer: AppColors.primaryContainer,
-      secondary: AppColors.accent,
-      secondaryContainer: AppColors.accentContainer,
-      tertiary: AppColors.highlight,
-      tertiaryContainer: AppColors.highlightContainer,
+      secondary: AppColors.joy,
+      secondaryContainer: AppColors.joyContainer,
+      tertiary: AppColors.mint,
+      tertiaryContainer: AppColors.mintWash,
       appBarColor: AppColors.paper,
       error: AppColors.danger,
     ),
@@ -26,9 +26,9 @@ class AppTheme {
     appBarElevation: 0,
     subThemesData: const FlexSubThemesData(
       defaultRadius: AppSpacing.radiusLg,
-      elevatedButtonRadius: AppSpacing.radiusFull,
-      filledButtonRadius: AppSpacing.radiusFull,
-      outlinedButtonRadius: AppSpacing.radiusFull,
+      elevatedButtonRadius: AppSpacing.radiusSm,
+      filledButtonRadius: AppSpacing.radiusSm,
+      outlinedButtonRadius: AppSpacing.radiusSm,
       inputDecoratorRadius: AppSpacing.radiusMd,
       cardRadius: AppSpacing.radiusLg,
       bottomSheetRadius: AppSpacing.radiusLg,
@@ -40,5 +40,23 @@ class AppTheme {
     visualDensity: FlexColorScheme.comfortablePlatformDensity,
     textTheme: AppTextStyles.textTheme,
     useMaterial3: true,
+  ).copyWith(
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: AppColors.mist,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+        borderSide: BorderSide.none,
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+        borderSide: BorderSide.none,
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+        borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+      ),
+    ),
   );
 }
