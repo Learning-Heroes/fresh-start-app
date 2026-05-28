@@ -19,9 +19,10 @@ class _State extends ConsumerState<OnboardingActivityScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final hasPregnancyStep = ref.watch(pregnancyStepApplicableProvider);
     return OnboardingScaffold(
-      step: 3,
-      totalSteps: 5,
+      step: hasPregnancyStep ? 4 : 3,
+      totalSteps: hasPregnancyStep ? 6 : 5,
       ctaLabel: 'Continue',
       onCta: selected == null
           ? null

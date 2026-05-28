@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../features/profile/profile_providers.dart';
 import '../../models/models.dart';
 import '../../state/app_state.dart';
 import '../../theme/app_colors.dart';
@@ -252,6 +253,16 @@ class _UpdateGoalBodyState extends ConsumerState<_UpdateGoalBodyScreen> {
                     sex: draft.sex ?? Sex.other,
                   );
               ref.read(onboardingProvider.notifier).setActivity(activity!);
+              // Re-hydrate pregnancy state from the persisted profile so the
+              // recomputed targets pick up the trimester adjustment even when
+              // the in-memory draft was reset between sessions.
+              final profile = ref.read(profileProvider).value;
+              if (profile != null) {
+                ref.read(onboardingProvider.notifier).setPregnancy(
+                      isPregnant: profile.isPregnant,
+                      dueDate: profile.dueDate,
+                    );
+              }
               _pushNext(context, const _UpdateGoalPreviewScreen());
             }
           : null,

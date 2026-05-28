@@ -7,6 +7,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../widgets/widgets.dart';
 import 'onboarding_activity_screen.dart';
+import 'onboarding_pregnancy_screen.dart';
 
 class OnboardingBodyStatsScreen extends ConsumerStatefulWidget {
   const OnboardingBodyStatsScreen({super.key});
@@ -29,9 +30,13 @@ class _State extends ConsumerState<OnboardingBodyStatsScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    // Total steps grows by one when the user selects Female, because the
+    // conditional Pregnancy step joins the flow. Recomputed live so the
+    // progress bar reflects the user's current selection.
+    final totalSteps = sex == Sex.female ? 6 : 5;
     return OnboardingScaffold(
       step: 2,
-      totalSteps: 5,
+      totalSteps: totalSteps,
       ctaLabel: 'Continue',
       onCta: _valid
           ? () {
@@ -41,9 +46,10 @@ class _State extends ConsumerState<OnboardingBodyStatsScreen> {
                     dob: dob,
                     sex: sex,
                   );
-              Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const OnboardingActivityScreen()),
-              );
+              final next = sex == Sex.female
+                  ? const OnboardingPregnancyScreen()
+                  : const OnboardingActivityScreen();
+              Navigator.of(context).push(MaterialPageRoute(builder: (_) => next));
             }
           : null,
       child: Column(

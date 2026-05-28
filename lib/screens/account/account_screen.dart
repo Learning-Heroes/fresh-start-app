@@ -8,6 +8,7 @@ import '../../theme/app_spacing.dart';
 import '../../theme/app_text_styles.dart';
 import '../bites_store_screen.dart';
 import '../update_goal/update_goal_flow.dart';
+import 'profile_screen.dart';
 
 /// Account hub — sectioned list-of-lists. Sub-screens are placeholders for
 /// now; Bites is slightly richer (balance + buy CTA per task spec).
@@ -34,8 +35,7 @@ class AccountScreen extends ConsumerWidget {
                 _Tile(
                   icon: Icons.person_outline,
                   title: 'Profile',
-                  onTap: () => _push(context,
-                      const _Placeholder(title: 'Profile', emoji: '👤')),
+                  onTap: () => _push(context, const ProfileScreen()),
                 ),
                 _Tile(
                   icon: Icons.flag_outlined,

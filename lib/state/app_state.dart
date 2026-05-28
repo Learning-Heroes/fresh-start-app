@@ -9,7 +9,29 @@ class OnboardingController extends Notifier<OnboardingDraft> {
   OnboardingDraft build() => const OnboardingDraft();
 
   void setBodyStats({double? heightCm, double? weightKg, DateTime? dob, Sex? sex}) {
-    state = state.copyWith(heightCm: heightCm, weightKg: weightKg, dob: dob, sex: sex);
+    // Changing sex away from Female resets pregnancy state, so the
+    // Pregnancy step can never linger in the active step list with stale
+    // answers. Same `copyWith` write keeps the reset atomic with the sex
+    // change.
+    final clearPregnancy = sex != null && sex != Sex.female;
+    state = state.copyWith(
+      heightCm: heightCm,
+      weightKg: weightKg,
+      dob: dob,
+      sex: sex,
+      clearIsPregnant: clearPregnancy,
+      clearDueDate: clearPregnancy,
+    );
+  }
+
+  void setPregnancy({bool? isPregnant, DateTime? dueDate}) {
+    // `No` is a deliberate negative answer — clear dueDate at the same time
+    // so we never persist a stale date with isPregnant=false.
+    if (isPregnant == false) {
+      state = state.copyWith(isPregnant: false, clearDueDate: true);
+      return;
+    }
+    state = state.copyWith(isPregnant: isPregnant, dueDate: dueDate);
   }
 
   void setActivity(ActivityLevel a) {
@@ -27,8 +49,17 @@ class OnboardingController extends Notifier<OnboardingDraft> {
         sex: state.sex!,
         activity: state.activity!,
         goal: state.goal!,
+        isPregnant: state.isPregnant ?? false,
+        dueDate: state.dueDate,
       );
 }
+
+/// True when the user must answer the Pregnancy step. Drives both the routing
+/// from body-stats → next step *and* the Settings → Profile visibility. Kept
+/// as a derived provider so changing sex re-renders consumers automatically.
+final pregnancyStepApplicableProvider = Provider<bool>((ref) {
+  return ref.watch(onboardingProvider).sex == Sex.female;
+});
 
 final onboardingProvider =
     NotifierProvider<OnboardingController, OnboardingDraft>(OnboardingController.new);

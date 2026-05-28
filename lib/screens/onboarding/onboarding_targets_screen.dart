@@ -14,10 +14,11 @@ class OnboardingTargetsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final targets = ref.read(onboardingProvider.notifier).computeTargets();
+    final hasPregnancyStep = ref.watch(pregnancyStepApplicableProvider);
 
     return OnboardingScaffold(
-      step: 5,
-      totalSteps: 5,
+      step: hasPregnancyStep ? 6 : 5,
+      totalSteps: hasPregnancyStep ? 6 : 5,
       ctaLabel: "Let's go",
       onCta: () {
         ref.read(targetsProvider.notifier).set(targets);
