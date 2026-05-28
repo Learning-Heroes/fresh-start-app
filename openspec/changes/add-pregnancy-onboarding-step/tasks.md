@@ -71,8 +71,8 @@
 
 ## 11. Pre-merge checks
 
-- [ ] 11.1 `openspec validate add-pregnancy-onboarding-step --strict` passes.
-- [ ] 11.2 `flutter analyze` and `flutter test` pass on a clean checkout.
+- [x] 11.1 `openspec validate add-pregnancy-onboarding-step --strict` passes.
+- [x] 11.2 `flutter analyze` (`No issues found!`) and `flutter test` (50/50 passing) pass on a clean checkout.
 - [ ] 11.3 Supabase migration verified against staging before the client release ships (per Migration Plan in `design.md`).
 - [ ] 11.4 Content-owner has signed off on the final ES + EN copy.
 - [ ] 11.5 Update Notion task `FSA-1` to `Done` and link the merged PR.

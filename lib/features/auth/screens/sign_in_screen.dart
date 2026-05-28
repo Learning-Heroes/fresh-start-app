@@ -1,7 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../screens/onboarding/onboarding_welcome_screen.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../providers/auth_providers.dart';
@@ -134,6 +136,28 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                         : const Text('Send link'),
                   ),
                 ),
+                if (kDebugMode) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  Center(
+                    child: TextButton(
+                      onPressed: _sending
+                          ? null
+                          : () => Navigator.of(context).pushAndRemoveUntil(
+                                MaterialPageRoute(
+                                  builder: (_) => const OnboardingWelcomeScreen(),
+                                ),
+                                (_) => false,
+                              ),
+                      child: const Text(
+                        'Skip sign-in (dev)',
+                        style: TextStyle(
+                          color: AppColors.muted,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: AppSpacing.lg),
               ],
             ),
