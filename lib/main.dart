@@ -1,11 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'screens/splash_screen.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import 'features/auth/widgets/auth_gate.dart';
 import 'theme/app_theme.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: '.env');
+  await Supabase.initialize(
+    url: dotenv.env['SUPABASE_URL']!,
+    anonKey: dotenv.env['SUPABASE_ANON_KEY']!,
+  );
   runApp(const ProviderScope(child: FreshStartApp()));
 }
+
+/// Convenience accessor for the configured client. Prefer the
+/// `supabaseClientProvider` inside widgets/providers; this is for non-widget
+/// call sites that don't have a `ref`.
+final supabase = Supabase.instance.client;
 
 class FreshStartApp extends StatelessWidget {
   const FreshStartApp({super.key});
@@ -16,7 +30,7 @@ class FreshStartApp extends StatelessWidget {
       title: 'Fresh Start',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      home: const SplashScreen(),
+      home: const AuthGate(),
     );
   }
 }

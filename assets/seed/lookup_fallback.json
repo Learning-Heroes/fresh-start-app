@@ -1,0 +1,18 @@
+{
+  "meal_types": [
+    {"code":"breakfast","label_en":"Breakfast","label_es":"Desayuno","emoji":"🍳","sort_order":10,"active":true},
+    {"code":"lunch","label_en":"Lunch","label_es":"Comida","emoji":"🥗","sort_order":20,"active":true},
+    {"code":"dinner","label_en":"Dinner","label_es":"Cena","emoji":"🍝","sort_order":30,"active":true},
+    {"code":"snack","label_en":"Snack","label_es":"Tentempié","emoji":"🍪","sort_order":40,"active":true}
+  ],
+  "activity_types": [
+    {"code":"run","label_en":"Run","label_es":"Correr","emoji":"🏃","default_intensity":"medium","sort_order":10,"active":true},
+    {"code":"gym","label_en":"Gym","label_es":"Gimnasio","emoji":"🏋️","default_intensity":"high","sort_order":20,"active":true},
+    {"code":"cycling","label_en":"Cycling","label_es":"Ciclismo","emoji":"🚴","default_intensity":"medium","sort_order":30,"active":true},
+    {"code":"walk","label_en":"Walk","label_es":"Caminar","emoji":"🚶","default_intensity":"low","sort_order":40,"active":true},
+    {"code":"yoga","label_en":"Yoga","label_es":"Yoga","emoji":"🧘","default_intensity":"low","sort_order":50,"active":true},
+    {"code":"swim","label_en":"Swim","label_es":"Natación","emoji":"🏊","default_intensity":"medium","sort_order":60,"active":true},
+    {"code":"hiit","label_en":"HIIT","label_es":"HIIT","emoji":"🔥","default_intensity":"high","sort_order":70,"active":true},
+    {"code":"custom","label_en":"Custom","label_es":"Otro","emoji":"✨","default_intensity":"medium","sort_order":99,"active":true}
+  ]
+}

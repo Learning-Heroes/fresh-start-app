@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../dev/design_system_gallery_screen.dart';
+import '../home_shell.dart';
 import 'onboarding_body_stats_screen.dart';
 
 class OnboardingWelcomeScreen extends StatelessWidget {
@@ -65,7 +66,10 @@ class OnboardingWelcomeScreen extends StatelessWidget {
               const SizedBox(height: AppSpacing.sm),
               Center(
                 child: TextButton(
-                  onPressed: () {},
+                  onPressed: () => Navigator.of(context).pushAndRemoveUntil(
+                    MaterialPageRoute(builder: (_) => const HomeShell()),
+                    (_) => false,
+                  ),
                   child: const Text('I already have an account',
                       style: TextStyle(color: AppColors.muted)),
                 ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../features/auth/providers/auth_providers.dart';
 import '../../state/app_state.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
@@ -97,9 +98,16 @@ class AccountScreen extends ConsumerWidget {
             const SizedBox(height: AppSpacing.lg),
             Center(
               child: TextButton(
-                onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Sign out (mocked)')),
-                ),
+                onPressed: () async {
+                  final messenger = ScaffoldMessenger.of(context);
+                  try {
+                    await ref.read(supabaseClientProvider).auth.signOut();
+                  } catch (e) {
+                    messenger.showSnackBar(
+                      SnackBar(content: Text("Couldn't sign out: $e")),
+                    );
+                  }
+                },
                 style: TextButton.styleFrom(foregroundColor: AppColors.danger),
                 child: const Text('Sign out',
                     style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
@@ -108,7 +116,7 @@ class AccountScreen extends ConsumerWidget {
             const SizedBox(height: AppSpacing.xxl),
             Center(
               child: Text(
-                'v0.0.1 · build mock',
+                'v0.0.2 · build dev',
                 style: theme.textTheme.bodySmall?.copyWith(color: AppColors.muted),
               ),
             ),

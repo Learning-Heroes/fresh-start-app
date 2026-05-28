@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../features/auth/providers/auth_providers.dart';
 import '../mock/mock_data.dart';
 import '../models/models.dart';
 
@@ -64,15 +65,16 @@ class StreakController extends Notifier<int> {
 
 final streakProvider = NotifierProvider<StreakController, int>(StreakController.new);
 
-/// User display name.
-class UserNameController extends Notifier<String> {
-  @override
-  String build() => 'Iskren';
-
-  void set(String v) => state = v;
-}
-
-final userNameProvider = NotifierProvider<UserNameController, String>(UserNameController.new);
+/// Display name derived from the signed-in user. Falls back to the email local
+/// part (capitalized) until the onboarding flow writes a real name to profiles.
+/// Empty when no session.
+final userNameProvider = Provider<String>((ref) {
+  final user = ref.watch(currentUserProvider);
+  final email = user?.email ?? '';
+  final local = email.split('@').first;
+  if (local.isEmpty) return '';
+  return local[0].toUpperCase() + local.substring(1);
+});
 
 /// Meals logged for today. Seeded with the mock list so the Today screen has
 /// content on first load; subsequent saves from Meal confirm append here.
