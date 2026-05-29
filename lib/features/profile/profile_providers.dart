@@ -71,8 +71,11 @@ class ProfileController extends AsyncNotifier<Profile> {
   }
 
   /// Upsert the pregnancy fields (and optionally sex, in case the row hasn't
-  /// been created yet) onto the user's profiles row. Throws on failure so
-  /// callers can surface a toast and decide whether to advance.
+  /// been created yet) onto the user's profiles row. Throws on Supabase
+  /// failure so callers can surface a toast and decide whether to advance.
+  /// When there is no signed-in user (dev skip path in debug builds),
+  /// updates local state only and returns without hitting the network —
+  /// AuthGate prevents this case in production.
   Future<void> updatePregnancy({
     required bool isPregnant,
     DateTime? dueDate,
@@ -80,7 +83,15 @@ class ProfileController extends AsyncNotifier<Profile> {
   }) async {
     final user = ref.read(currentUserProvider);
     if (user == null) {
-      throw StateError('No signed-in user to update pregnancy on.');
+      state = AsyncData(
+        (state.value ?? const Profile()).copyWith(
+          sex: sex,
+          isPregnant: isPregnant,
+          dueDate: isPregnant ? dueDate : null,
+          clearDueDate: !isPregnant || dueDate == null,
+        ),
+      );
+      return;
     }
     final dueIso = (isPregnant && dueDate != null)
         ? '${dueDate.year.toString().padLeft(4, '0')}-${dueDate.month.toString().padLeft(2, '0')}-${dueDate.day.toString().padLeft(2, '0')}'
