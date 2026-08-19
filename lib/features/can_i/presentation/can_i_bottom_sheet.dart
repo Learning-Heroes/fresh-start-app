@@ -3,12 +3,13 @@ import 'package:flutter/material.dart';
 import '../../../screens/log/photo_meal_screen.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
+import '../../meals/domain/meal_item.dart';
+import 'can_i_review_screen.dart';
 import 'manual_entry_screen.dart';
-import 'verdict_screen.dart';
 
 /// Opens the "Can I?" entry sheet with two options: add via image (which
 /// reuses the Log photo-capture mock) or add via manual entry. Both resolve
-/// into the full-screen [VerdictScreen].
+/// into [CanIReviewScreen].
 void showCanISheet(BuildContext context) {
   showModalBottomSheet<void>(
     context: context,
@@ -35,8 +36,10 @@ class _CanISheet extends StatelessWidget {
       MaterialPageRoute<void>(
         builder: (_) => PhotoMealScreen(
           // Reuse the capture mock verbatim, but route confirmation to the
-          // verdict instead of the (Bites-debiting) meal-confirm screen.
-          onConfirmed: (ctx) => showVerdict(ctx, replace: true),
+          // review screen instead of the (Bites-debiting) meal-confirm screen.
+          // Same mock detection list, so the two surfaces show the same plate.
+          onConfirmed: (ctx) =>
+              showCanIReview(ctx, items: mockDetectedMealItems()),
         ),
       ),
     );

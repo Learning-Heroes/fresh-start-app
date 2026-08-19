@@ -1,0 +1,47 @@
+{
+  "@@locale": "en",
+
+  "canIReviewTitle": "Can I eat this?",
+  "@canIReviewTitle": {
+    "description": "App bar title of the Can I? review screen"
+  },
+
+  "canIVerdictYes": "You'd still have {margin} kcal of margin left.",
+  "@canIVerdictYes": {
+    "description": "Result card copy when the verdict is yes",
+    "placeholders": {
+      "margin": { "type": "int", "example": "320" }
+    }
+  },
+
+  "canIVerdictNo": "You're {excess} kcal over your total.",
+  "@canIVerdictNo": {
+    "description": "Result card headline when the verdict is no",
+    "placeholders": {
+      "excess": { "type": "int", "example": "450" }
+    }
+  },
+
+  "canIVerdictNoBurnOff": "Work it off with:",
+  "@canIVerdictNoBurnOff": {
+    "description": "Lead-in above the activity suggestion cards on a no verdict"
+  },
+
+  "canIActivityDuration": "{minutes, plural, =1{1 min} other{{minutes} min}}",
+  "@canIActivityDuration": {
+    "description": "Duration shown on an activity suggestion card",
+    "placeholders": {
+      "minutes": { "type": "num", "format": "compact" }
+    }
+  },
+
+  "canIReviewSave": "Save",
+  "@canIReviewSave": {
+    "description": "Primary CTA on the review screen — adds the meal to today's totals"
+  },
+
+  "canIReviewDiscard": "Discard",
+  "@canIReviewDiscard": {
+    "description": "Secondary CTA on the review screen — leaves without saving"
+  }
+}

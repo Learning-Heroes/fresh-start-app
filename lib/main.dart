@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'features/auth/widgets/auth_gate.dart';
+import 'l10n/app_localizations.dart';
 import 'theme/app_theme.dart';
 
 Future<void> main() async {
@@ -30,6 +31,13 @@ class FreshStartApp extends StatelessWidget {
       title: 'Fresh Start',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      // English everywhere, on every device: `locale` pins the app regardless
+      // of the device language, so a Spanish or French phone still renders
+      // English. Strings live in ARB so a second language is a file away, but
+      // no other locale ships today.
+      locale: const Locale('en'),
+      supportedLocales: const [Locale('en')],
       home: const AuthGate(),
     );
   }

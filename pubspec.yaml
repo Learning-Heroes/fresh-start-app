@@ -43,6 +43,9 @@ dependencies:
   supabase_flutter: ^2.5.0
   app_links: ^7.0.0
   flutter_dotenv: ^6.0.1
+  flutter_localizations:
+    sdk: flutter
+  intl: any
 
 dev_dependencies:
   flutter_test:
@@ -88,6 +91,10 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  # Generates AppLocalizations from lib/l10n/*.arb on `flutter pub get`.
+  # Config lives in l10n.yaml; generated sources are not committed.
+  generate: true
 
   # To add assets to your application, add an assets section, like this:
   assets:

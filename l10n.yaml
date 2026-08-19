@@ -1,0 +1,7 @@
+# Localization codegen config. English is the template (the language this repo
+# authors in); Spanish is the runtime fallback, wired in MaterialApp.
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+nullable-getter: false
