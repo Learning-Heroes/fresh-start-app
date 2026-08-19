@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
+import '../../features/meals/domain/meal_item.dart';
 import 'meal_confirm_screen.dart';
 
 /// Mock camera screen for the Photo meal entry. Fake viewfinder + shutter;

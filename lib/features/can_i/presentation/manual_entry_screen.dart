@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
-import 'verdict_screen.dart';
+import '../../meals/domain/meal_item.dart';
+import 'can_i_review_screen.dart';
 
 /// Manual entry alternative to the image flow: a single text field whose
 /// Continue is enabled only when there is at least one non-whitespace
 /// character. The typed dish name is held in memory only — never persisted —
-/// and submitting routes to the full-screen [VerdictScreen].
+/// and submitting routes to [CanIReviewScreen], seeded with that name as its
+/// single item (macros start at zero for the user to fill in).
 class ManualEntryScreen extends StatefulWidget {
   const ManualEntryScreen({super.key});
 
@@ -37,7 +39,19 @@ class _ManualEntryScreenState extends State<ManualEntryScreen> {
 
   void _continue() {
     if (!_canContinue) return;
-    showVerdict(context);
+    // Replaces this route, so the system back gesture from the review screen
+    // lands on Home rather than returning here — the discard semantics the
+    // review screen promises.
+    showCanIReview(context, items: [
+      MealItem(
+        name: _controller.text.trim(),
+        emoji: '🍽️',
+        kcal: 0,
+        proteinG: 0,
+        carbsG: 0,
+        fatG: 0,
+      ),
+    ]);
   }
 
   @override
