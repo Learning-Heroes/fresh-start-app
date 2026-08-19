@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../features/can_i/presentation/can_i_button.dart';
 import '../state/app_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -131,12 +132,24 @@ class TodayScreen extends ConsumerWidget {
           ),
         ),
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        backgroundColor: AppColors.ink,
-        foregroundColor: AppColors.paper,
-        onPressed: () => showLogSheet(context),
-        icon: const Icon(Icons.add),
-        label: const Text('Log', style: TextStyle(fontWeight: FontWeight.w700)),
+      // Two stacked entry points: the joy-pink "Can I?" CTA sits directly above
+      // the existing Log FAB. The Scaffold keeps the stack clear of the bottom
+      // safe-area inset; the Log FAB itself is left untouched.
+      floatingActionButton: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          const CanIButton(),
+          const SizedBox(height: AppSpacing.md),
+          FloatingActionButton.extended(
+            backgroundColor: AppColors.ink,
+            foregroundColor: AppColors.paper,
+            onPressed: () => showLogSheet(context),
+            icon: const Icon(Icons.add),
+            label:
+                const Text('Log', style: TextStyle(fontWeight: FontWeight.w700)),
+          ),
+        ],
       ),
     );
   }

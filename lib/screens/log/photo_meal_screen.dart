@@ -7,10 +7,17 @@ import '../../theme/app_spacing.dart';
 import 'meal_confirm_screen.dart';
 
 /// Mock camera screen for the Photo meal entry. Fake viewfinder + shutter;
-/// after tapping shutter, a 1.5s "Analyzing…" overlay precedes a
-/// `pushReplacement` to [MealConfirmScreen] with mock detected items.
+/// after tapping shutter, a 1.5s "Analyzing…" overlay precedes the post-capture
+/// step. By default that step is a `pushReplacement` to [MealConfirmScreen] with
+/// mock detected items (the Log flow). Callers can pass [onConfirmed] to reuse
+/// this exact capture mock while routing the confirmation elsewhere (e.g. the
+/// "Can I?" verdict flow) without touching the default Log behavior.
 class PhotoMealScreen extends StatefulWidget {
-  const PhotoMealScreen({super.key});
+  /// Optional override for what happens once the mocked capture "completes".
+  /// When null, the screen `pushReplacement`s to [MealConfirmScreen] as before.
+  final void Function(BuildContext context)? onConfirmed;
+
+  const PhotoMealScreen({super.key, this.onConfirmed});
 
   @override
   State<PhotoMealScreen> createState() => _PhotoMealScreenState();
@@ -25,6 +32,11 @@ class _PhotoMealScreenState extends State<PhotoMealScreen> {
     setState(() => _analyzing = true);
     Timer(const Duration(milliseconds: 1500), () {
       if (!mounted) return;
+      final onConfirmed = widget.onConfirmed;
+      if (onConfirmed != null) {
+        onConfirmed(context);
+        return;
+      }
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(
           builder: (_) => MealConfirmScreen(
@@ -183,6 +195,7 @@ class _Shutter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
+      key: const Key('photoShutter'),
       onTap: disabled ? null : onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 120),
